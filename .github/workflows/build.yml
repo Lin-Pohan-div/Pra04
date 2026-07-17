@@ -74,8 +74,8 @@ jobs:
             exit 0
           fi
 
-          # 只擷取前 60000 字，避免超過模型輸入上限
-          DIFF_CONTENT=$(head -c 60000 pr.diff)
+          # 只擷取前 100000 字，避免超過模型輸入上限
+          DIFF_CONTENT=$(head -c 100000 pr.diff)
 
           # 用 jq 安全組出 request payload（自動處理跳脫）
           PAYLOAD=$(jq -n \
@@ -85,7 +85,7 @@ jobs:
             '{
                model: $model,
                temperature: 0.2,
-               max_tokens: 1024,
+               max_tokens: 4096,
                messages: [
                  { role: "system", content: $sys },
                  { role: "user",   content: ("以下是 PR 的 diff：\n\n" + $diff) }
